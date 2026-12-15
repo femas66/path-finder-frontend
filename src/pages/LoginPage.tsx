@@ -1,7 +1,7 @@
 import { useActionState, useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { Eye, EyeOff, KeyRound } from 'lucide-react';
-import logoTransparent from '../assets/logo-transparent.png';
+import logo from '../assets/logo.png';
 import { useAuthActions, useAuthState } from '../context/AuthContext';
 
 interface LoginFormState {
@@ -48,7 +48,7 @@ export function LoginPage() {
     <div className="login-split">
       <section className="login-left" aria-label="Identitas PathFinder">
         <div className="login-left-logo">
-          <img src={logoTransparent} alt="Logo PathFinder" />
+          <img src={logo} alt="Logo PathFinder" />
         </div>
         <h1>PathFinder</h1>
         <p>

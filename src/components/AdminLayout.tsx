@@ -9,7 +9,7 @@ import {
   Menu,
   X,
 } from 'lucide-react';
-import logoTransparent from '../assets/logo-transparent.png';
+import logo from '../assets/logo.png';
 import { useAuthActions, useAuthState } from '../context/AuthContext';
 
 const NAV_ITEMS = [
@@ -61,7 +61,7 @@ export function AdminLayout({
       <aside className={`sidebar ${drawerOpen ? 'open' : ''}`} aria-label="Sidebar admin">
         <div className="sidebar-brand">
           <div className="sidebar-logo">
-            <img src={logoTransparent} alt="Logo PathFinder" className="sidebar-logo-img" />
+            <img src={logo} alt="Logo PathFinder" className="sidebar-logo-img" />
           </div>
           <div className="sidebar-brand-text">
             <h2>PathFinder</h2>
