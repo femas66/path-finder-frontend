@@ -4,6 +4,9 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { AuthProvider, useAuthState } from './context/AuthContext';
 
+const ProjectHomePage = lazy(() =>
+  import('./pages/ProjectHomePage').then((m) => ({ default: m.ProjectHomePage })),
+);
 const LoginPage = lazy(() =>
   import('./pages/LoginPage').then((m) => ({ default: m.LoginPage })),
 );
@@ -65,6 +68,7 @@ export function App() {
           <BrowserRouter>
             <Suspense fallback={<RouteFallback text="Memuat halaman..." />}>
               <Routes>
+                <Route path="/" element={<ProjectHomePage />} />
                 <Route path="/login" element={<LoginPage />} />
                 <Route path="/mitra/join" element={<MitraJoinPage />} />
                 <Route
