@@ -7,6 +7,7 @@ import {
   KeyRound,
   LogOut,
   Menu,
+  Users,
   X,
 } from 'lucide-react';
 import logo from '../assets/logo.png';
@@ -14,6 +15,7 @@ import { useAuthActions, useAuthState } from '../context/AuthContext';
 
 const NAV_ITEMS = [
   { to: '/dashboard', label: 'Statistik Admin', icon: BarChart3 },
+  { to: '/users', label: 'Manajemen Akun', icon: Users },
   { to: '/mahasiswa', label: 'Data Mahasiswa', icon: GraduationCap },
   { to: '/invitations', label: 'Undangan Mitra', icon: KeyRound },
   { to: '/jobs', label: 'Katalog Lowongan', icon: Briefcase },

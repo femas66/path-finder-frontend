@@ -1,5 +1,6 @@
 import type {
   AdminStatisticsResponse,
+  AdminUpdatePasswordRequest,
   AuthUser,
   ClaimMitraInvitationRequest,
   ClaimMitraInvitationResponse,
@@ -218,6 +219,40 @@ export const adminMahasiswaApi = {
     await request<null>(`/api/admin/mahasiswa/${encodeURIComponent(id)}`, {
       method: 'DELETE',
     });
+  },
+};
+
+export const adminUsersApi = {
+  async list(params: {
+    page?: number;
+    size?: number;
+    search?: string;
+    role?: string;
+  }): Promise<{ items: AuthUser[]; paging?: PageMetadata }> {
+    const query = new URLSearchParams();
+    if (params.page) query.set('page', String(params.page));
+    if (params.size) query.set('size', String(params.size));
+    if (params.search?.trim()) query.set('search', params.search.trim());
+    if (params.role && params.role !== 'all') query.set('role', params.role);
+    const qs = query.toString();
+    const res = await request<AuthUser[]>(
+      `/api/admin/users${qs ? `?${qs}` : ''}`,
+    );
+    return { items: res.data ?? [], paging: res.paging };
+  },
+
+  async updatePassword(
+    id: string,
+    payload: AdminUpdatePasswordRequest,
+  ): Promise<AuthUser> {
+    const res = await request<AuthUser>(
+      `/api/admin/users/${encodeURIComponent(id)}/password`,
+      {
+        method: 'PATCH',
+        body: JSON.stringify(payload),
+      },
+    );
+    return res.data;
   },
 };
 

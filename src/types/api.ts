@@ -184,6 +184,11 @@ export interface UpdateMahasiswaRequest {
   portfolio_url?: string;
 }
 
+export interface AdminUpdatePasswordRequest {
+  password: string;
+  confirm_password: string;
+}
+
 export interface JobVacancy {
   id: string;
   mitra_id?: string | null;
