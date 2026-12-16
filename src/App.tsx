@@ -16,6 +16,9 @@ const MitraJoinPage = lazy(() =>
 const DashboardPage = lazy(() =>
   import('./pages/DashboardPage').then((m) => ({ default: m.DashboardPage })),
 );
+const UsersPage = lazy(() =>
+  import('./pages/UsersPage').then((m) => ({ default: m.UsersPage })),
+);
 const MahasiswaPage = lazy(() =>
   import('./pages/MahasiswaPage').then((m) => ({ default: m.MahasiswaPage })),
 );
@@ -76,6 +79,14 @@ export function App() {
                   element={
                     <RequireAdmin>
                       <DashboardPage />
+                    </RequireAdmin>
+                  }
+                />
+                <Route
+                  path="/users"
+                  element={
+                    <RequireAdmin>
+                      <UsersPage />
                     </RequireAdmin>
                   }
                 />
